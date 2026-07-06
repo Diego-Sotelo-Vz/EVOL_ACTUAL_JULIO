@@ -801,7 +801,7 @@
             this.txtFechaEntrada.Name = "txtFechaEntrada";
             this.txtFechaEntrada.Size = new System.Drawing.Size(218, 23);
             this.txtFechaEntrada.TabIndex = 57;
-            this.txtFechaEntrada.TextChanged += new System.EventHandler(this.txtFechaEntrada_TextChanged);
+           
             // 
             // label18
             // 

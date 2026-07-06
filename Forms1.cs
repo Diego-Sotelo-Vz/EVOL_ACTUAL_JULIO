@@ -51,8 +51,8 @@ namespace Proyecto_EDD
 
             ResultadoLogin resultado = _authService.Autenticar(
                 txtUsuario.Text,
-                txtContraseña.Text,
-                privilegio
+                txtContraseña.Text
+                
             );
 
             if (resultado.Exitoso)
