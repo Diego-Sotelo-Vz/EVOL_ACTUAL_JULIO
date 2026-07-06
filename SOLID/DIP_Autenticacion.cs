@@ -44,9 +44,9 @@ namespace Proyecto_EDD.SOLID
     // Objeto que devuelve el resultado del login con toda la info necesaria.
     public class ResultadoLogin
     {
-        public bool Exitoso      { get; set; }
-        public RolUsuario Rol    { get; set; }
-        public string Mensaje    { get; set; }
+        public bool Exitoso { get; set; }
+        public RolUsuario Rol { get; set; }
+        public string Mensaje { get; set; }
     }
 
     // ── INTERFAZ (la abstracción de la que depende Forms1) ────────────
@@ -57,14 +57,21 @@ namespace Proyecto_EDD.SOLID
         ResultadoLogin Autenticar(string usuario, string contrasena);
     }
 
+    // ── NUEVA INTERFAZ DE GESTIÓN DE USUARIOS ─────────────────────────
+    public interface IGestionUsuarios
+    {
+        Dictionary<string, (string contrasena, RolUsuario rol)> ObtenerListaUsuarios();
+        void GuardarUsuario(string usuario, string contrasena, RolUsuario rol);
+    }
+
     // ── IMPLEMENTACIÓN LOCAL (con datos en memoria) ───────────────────
     // Esta es la versión actual del proyecto: credenciales en código.
     // Pero ahora están AISLADAS en su propia clase, no mezcladas con la UI.
-    public class AutenticacionLocal : IServicioAutenticacion
+    // ── IMPLEMENTACIÓN LOCAL ──────────────────────────────────────────
+    public class AutenticacionLocal : IServicioAutenticacion, IGestionUsuarios
     {
-        // Los datos de usuarios están aquí, separados de la interfaz gráfica.
-        // Si quieres cambiar contraseñas, solo tocas esta clase.
-        private readonly Dictionary<string, (string contrasena, RolUsuario rol)> _usuarios
+        // Ahora es static para que se comparta entre instancias
+        private static Dictionary<string, (string contrasena, RolUsuario rol)> _usuarios
             = new Dictionary<string, (string, RolUsuario)>
         {
             { "administrador@", ("123", RolUsuario.Administrador) },
@@ -80,38 +87,57 @@ namespace Proyecto_EDD.SOLID
                 {
                     return new ResultadoLogin
                     {
-                        Exitoso  = true,
-                        Rol      = datos.rol,
-                        Mensaje  = "Bienvenido al Sistema - " + datos.rol.ToString()
+                        Exitoso = true,
+                        Rol = datos.rol,
+                        Mensaje = "Bienvenido al Sistema - " + datos.rol.ToString()
                     };
                 }
             }
             return new ResultadoLogin
             {
-                Exitoso  = false,
-                Rol      = RolUsuario.Ninguno,
-                Mensaje  = "Credenciales inválidas. Intente nuevamente."
+                Exitoso = false,
+                Rol = RolUsuario.Ninguno,
+                Mensaje = "Credenciales inválidas. Intente nuevamente."
             };
         }
-    }
+        // ── MÉTODOS DE GESTIÓN DE USUARIOS ────────────────────────────
+        public Dictionary<string, (string contrasena, RolUsuario rol)> ObtenerListaUsuarios()
+        {
+            return _usuarios;
+        }
 
-    // ── EXTENSIÓN SIN MODIFICAR NADA ─────────────────────────────────
-    // Si mañana necesitas autenticación por base de datos,
-    // solo creas esta clase. Forms1 no se toca.
-    //
-    // public class AutenticacionBaseDatos : IServicioAutenticacion
-    // {
-    //     private readonly string _connectionString;
-    //
-    //     public AutenticacionBaseDatos(string connectionString)
-    //     {
-    //         _connectionString = connectionString;
-    //     }
-    //
-    //     public ResultadoLogin Autenticar(string usuario, string contrasena)
-    //     {
-    //         // Consulta a SQL Server, MySQL, etc.
-    //         // Forms1 nunca sabrá que cambió la fuente de datos.
-    //     }
-    // }
+        public void GuardarUsuario(string usuario, string contrasena, RolUsuario rol)
+        {
+            if (_usuarios.ContainsKey(usuario))
+            {
+                _usuarios[usuario] = (contrasena, rol); // Actualiza si existe
+            }
+            else
+            {
+                _usuarios.Add(usuario, (contrasena, rol)); // Crea nuevo
+            }
+        }
+    }
 }
+
+        // ── EXTENSIÓN SIN MODIFICAR NADA ─────────────────────────────────
+        // Si mañana necesitas autenticación por base de datos,
+        // solo creas esta clase. Forms1 no se toca.
+        //
+        // public class AutenticacionBaseDatos : IServicioAutenticacion
+        // {
+        //     private readonly string _connectionString;
+        //
+        //     public AutenticacionBaseDatos(string connectionString)
+        //     {
+        //         _connectionString = connectionString;
+        //     }
+        //
+        //     public ResultadoLogin Autenticar(string usuario, string contrasena)
+        //     {
+        //         // Consulta a SQL Server, MySQL, etc.
+        //         // Forms1 nunca sabrá que cambió la fuente de datos.
+        //     }
+        // }
+    
+
