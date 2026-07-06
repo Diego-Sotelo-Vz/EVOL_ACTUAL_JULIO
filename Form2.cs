@@ -19,6 +19,7 @@ namespace Proyecto_EDD
         Forms1 FormLogin;
         VoucherPorPlaca Form5;
         FormConfiguracion FormConfig;
+        FormReporteDetallado FormReporte;
 
         // ISP: interfaces segregadas
         private IRegistroPeaje _registro;
@@ -87,12 +88,26 @@ namespace Proyecto_EDD
             }
         }
 
+        // ── NUEVO: acceso de solo lectura para el reporte detallado ──
+        // FormReporteDetallado consume esto en vez de tocar _registro
+        // directamente, respetando el encapsulamiento de Form_Sistema.
+        public List<RegistroPeaje> ObtenerRegistrosParaReporte() => _registro.ObtenerTodos();
+
         // ── NUEVO: botón Configuración de Tarifas ────────────────
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
             Visible = false;
             FormConfig = new FormConfiguracion(_repositorioConfig, this);
             FormConfig.Show();
+        }
+
+        // ── NUEVO: botón Reporte Detallado ───────────────────────
+        // Reporte diario con filtros por tipo de vehículo (Líder: Paulo).
+        private void btnReporteDetallado_Click(object sender, EventArgs e)
+        {
+            Visible = false;
+            FormReporte = new FormReporteDetallado(this);
+            FormReporte.Show();
         }
 
         // ── SRP: tarifa desde repositorio ────────────────────────

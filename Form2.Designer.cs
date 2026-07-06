@@ -32,6 +32,7 @@
             this.btnConfiguracion = new System.Windows.Forms.Button();
             this.btnVoucher = new System.Windows.Forms.Button();
             this.btnCuentadia = new System.Windows.Forms.Button();
+            this.btnReporteDetallado = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label20 = new System.Windows.Forms.Label();
             this.lblhora = new System.Windows.Forms.Label();
@@ -265,9 +266,10 @@
             this.Panelotros.Controls.Add(this.btnVoucher);
             this.Panelotros.Controls.Add(this.btnCuentadia);
             this.Panelotros.Controls.Add(this.btnConfiguracion);
+            this.Panelotros.Controls.Add(this.btnReporteDetallado);
             this.Panelotros.Location = new System.Drawing.Point(691, 70);
             this.Panelotros.Name = "Panelotros";
-            this.Panelotros.Size = new System.Drawing.Size(374, 135);
+            this.Panelotros.Size = new System.Drawing.Size(374, 180);
             this.Panelotros.TabIndex = 84;
             this.Panelotros.Visible = false;
             // 
@@ -316,6 +318,21 @@
             this.btnConfiguracion.UseVisualStyleBackColor = false;
             this.btnConfiguracion.Visible = false;
             this.btnConfiguracion.Click += new System.EventHandler(this.btnConfiguracion_Click);
+            // 
+            // btnReporteDetallado  ← NUEVO
+            // 
+            this.btnReporteDetallado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.btnReporteDetallado.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReporteDetallado.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReporteDetallado.ForeColor = System.Drawing.Color.White;
+            this.btnReporteDetallado.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnReporteDetallado.Location = new System.Drawing.Point(0, 135);
+            this.btnReporteDetallado.Name = "btnReporteDetallado";
+            this.btnReporteDetallado.Size = new System.Drawing.Size(374, 40);
+            this.btnReporteDetallado.TabIndex = 87;
+            this.btnReporteDetallado.Text = "Reporte Detallado";
+            this.btnReporteDetallado.UseVisualStyleBackColor = false;
+            this.btnReporteDetallado.Click += new System.EventHandler(this.btnReporteDetallado_Click);
             // 
             // groupBox1
             // 
@@ -1499,6 +1516,7 @@
         public System.Windows.Forms.Button btnSESION;
         public System.Windows.Forms.Button btnCuentadia;
         public System.Windows.Forms.Button btnConfiguracion;
+        public System.Windows.Forms.Button btnReporteDetallado;
         public System.Windows.Forms.GroupBox groupBox1;
         public System.Windows.Forms.GroupBox Gestion;
         public System.Windows.Forms.PictureBox white;
