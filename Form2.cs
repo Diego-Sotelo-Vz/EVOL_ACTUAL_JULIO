@@ -46,6 +46,15 @@ namespace Proyecto_EDD
         int metodo;
         public double descuento = 0.0;
 
+        private void btnGestionUsuarios_Click(object sender, EventArgs e)
+        {
+            Visible = false;
+            // Instanciamos el servicio de autenticación que ahora incluye IGestionUsuarios
+            AutenticacionLocal authLocal = new AutenticacionLocal();
+            FormGestionUsuarios frmUsuarios = new FormGestionUsuarios(authLocal, this);
+            frmUsuarios.Show();
+        }
+
         // Constructor original (sin cambios de firma para compatibilidad)
         public Form_Sistema(Forms1 Form2)
         {

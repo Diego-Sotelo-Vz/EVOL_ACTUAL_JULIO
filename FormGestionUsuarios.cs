@@ -74,15 +74,41 @@ namespace Proyecto_EDD
 
         }
 
-        private void btnVolver_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void dgvUsuarios_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
 
         }
 
+        private void btnLimpiar_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtUsuario.Text) ||
+                string.IsNullOrWhiteSpace(txtContrasena.Text) ||
+                cboRol.SelectedItem == null)
+            {
+                MessageBox.Show("Por favor, complete todos los campos requeridos.",
+                                "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            RolUsuario rol = (RolUsuario)cboRol.SelectedItem;
+            _gestionUsuarios.GuardarUsuario(txtUsuario.Text, txtContrasena.Text, rol);
+
+            MessageBox.Show("Usuario registrado/actualizado exitosamente.",
+                            "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            CargarUsuarios();
+            btnLimpiar_Click(null, null); // Limpia los campos después de guardar
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            this.Visible = false;
+            _formPrincipal.Show();
+        }
     }
 }
