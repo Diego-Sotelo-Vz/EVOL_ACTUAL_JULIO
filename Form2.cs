@@ -48,10 +48,16 @@ namespace Proyecto_EDD
 
         private void btnGestionUsuarios_Click(object sender, EventArgs e)
         {
-            Visible = false;
-            // Instanciamos el servicio de autenticación que ahora incluye IGestionUsuarios
-            AutenticacionLocal authLocal = new AutenticacionLocal();
+            // 1. Ocultamos el menú principal
+            this.Visible = false;
+
+            // 2. Instanciamos el servicio de autenticación que modificaste
+            Proyecto_EDD.SOLID.AutenticacionLocal authLocal = new Proyecto_EDD.SOLID.AutenticacionLocal();
+
+            // 3. Creamos tu formulario pasándole los parámetros que pide su constructor
             FormGestionUsuarios frmUsuarios = new FormGestionUsuarios(authLocal, this);
+
+            // 4. Mostramos tu pantalla
             frmUsuarios.Show();
         }
 
