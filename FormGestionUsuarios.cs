@@ -31,7 +31,33 @@ namespace Proyecto_EDD
             {
                 dgvUsuarios.Rows.Add(user.Key, user.Value.contrasena, user.Value.rol);
             }
-        }  
+        }
+
+        // Doble clic en el evento CellClick del DataGridView
+        private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgvUsuarios.Rows[e.RowIndex];
+                txtUsuario.Text = fila.Cells[0].Value.ToString();
+                txtContrasena.Text = fila.Cells[1].Value.ToString();
+
+                string rolStr = fila.Cells[2].Value.ToString();
+                cboRol.SelectedItem = rolStr == "Administrador" ? RolUsuario.Administrador : RolUsuario.Cajero;
+
+                txtUsuario.Enabled = false; // Bloquea la edición del ID/Nombre de usuario
+            }
+        }
+
+        // Doble clic en el botón btnLimpiar
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            txtUsuario.Text = "";
+            txtContrasena.Text = "";
+            cboRol.SelectedIndex = -1;
+            txtUsuario.Enabled = true; // Permite crear un usuario nuevo
+            txtUsuario.Focus();
+        }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -52,5 +78,11 @@ namespace Proyecto_EDD
         {
 
         }
+
+        private void dgvUsuarios_CellClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
     }
 }
