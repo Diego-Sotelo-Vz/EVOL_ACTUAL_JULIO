@@ -20,6 +20,7 @@ namespace Proyecto_EDD
         VoucherPorPlaca Form5;
         FormConfiguracion FormConfig;
         FormReporteDetallado FormReporte;
+        FormHistorialTurnos FormSesiones;
 
         // ISP: interfaces segregadas
         private IRegistroPeaje _registro;
@@ -28,6 +29,7 @@ namespace Proyecto_EDD
 
         // SRP: calculadora separada — usa repositorio interno
         private readonly IRepositorioConfiguracion _repositorioConfig;
+        private IRepositorioSesion _repositorioSesion;
         private readonly CalculadoraTarifas _calculadora;
 
         // OCP: lista de métodos de pago extensible
@@ -46,6 +48,7 @@ namespace Proyecto_EDD
         int metodo;
         public double descuento = 0.0;
 
+        // ── TU APORTE: Gestión de Usuarios ─────────────────────────
         private void btnGestionUsuarios_Click(object sender, EventArgs e)
         {
             // 1. Ocultamos el menú principal
@@ -68,6 +71,7 @@ namespace Proyecto_EDD
 
             // DIP: repositorio creado aquí, inyectado en calculadora y FormConfig
             _repositorioConfig = new RepositorioConfiguracionLocal();
+            _repositorioSesion = new RepositorioSesion();
             _calculadora = new CalculadoraTarifas(_repositorioConfig);
 
             // LSP: lista recibe this como IVistaPeaje
@@ -79,6 +83,7 @@ namespace Proyecto_EDD
             FormLogin = Form2;
             Form5 = new VoucherPorPlaca(this);
             FormConfig = new FormConfiguracion(_repositorioConfig, this);
+            FormSesiones = new FormHistorialTurnos(_repositorioSesion, this);
 
             ListPeajes.SelectedIndexChanged += ListPeajes_SelectedIndexChanged;
         }
@@ -103,12 +108,17 @@ namespace Proyecto_EDD
             }
         }
 
-        // ── NUEVO: acceso de solo lectura para el reporte detallado ──
+        public void ActualizarRepositorioSesiones(IRepositorioSesion repo)
+        {
+            _repositorioSesion = repo;
+        }
+
+        // ── acceso de solo lectura para el reporte detallado ──
         // FormReporteDetallado consume esto en vez de tocar _registro
         // directamente, respetando el encapsulamiento de Form_Sistema.
         public List<RegistroPeaje> ObtenerRegistrosParaReporte() => _registro.ObtenerTodos();
 
-        // ── NUEVO: botón Configuración de Tarifas ────────────────
+        // ── botón Configuración de Tarifas ────────────────
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
             Visible = false;
@@ -116,13 +126,41 @@ namespace Proyecto_EDD
             FormConfig.Show();
         }
 
-        // ── NUEVO: botón Reporte Detallado ───────────────────────
-        // Reporte diario con filtros por tipo de vehículo (Líder: Paulo).
-        private void btnReporteDetallado_Click(object sender, EventArgs e)
+        private void btnSesiones_Click(object sender, EventArgs e)
         {
             Visible = false;
+            // --------- NEW
+            double total = _calculo.CalcularSumaTotal();
+            _repositorioSesion.ActualizaTotalUltimo(total);
+            // ---------------
+            FormSesiones = new FormHistorialTurnos(_repositorioSesion, this);
+            FormSesiones.Show();
+        }
+
+        // ── BOTÓN REPORTE DE SESIONES ───────────────────────
+        private void BtnSesiones_Click(object sender, EventArgs e)
+        {
+            this.Visible = false;
+            double total = _calculo.CalcularSumaTotal();
+            _repositorioSesion.ActualizaTotalUltimo(total);
+            FormSesiones = new FormHistorialTurnos(_repositorioSesion, this);
+            FormSesiones.Show();
+        }
+
+        // ── BOTÓN REPORTE DETALLADO ───────────────────────
+        private void BtnReporteDetallado_Click(object sender, EventArgs e)
+        {
+            this.Visible = false;
             FormReporte = new FormReporteDetallado(this);
             FormReporte.Show();
+        }
+
+        // ── BOTÓN ESTADÍSTICAS ────────────────────────────
+        private void btnEstadisticas_Click(object sender, EventArgs e)
+        {
+            this.Visible = false;
+            FormEstadisticas frm = new FormEstadisticas(_registro, this);
+            frm.Show();
         }
 
         // ── SRP: tarifa desde repositorio ────────────────────────
@@ -286,6 +324,13 @@ namespace Proyecto_EDD
         private void btnVoucher_Cuentas_Click(object sender, EventArgs e)
             => Panelotros.Visible = !Panelotros.Visible;
 
+
+        // ── INTEGRACIÓN UV: Evento Fecha Entrada ──────────────────
+        private void txtFechaEntrada_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
         // ── Click en lista ────────────────────────────────────────
         private void ListaPeajesClick(object sender, EventArgs e)
         {
@@ -354,5 +399,6 @@ namespace Proyecto_EDD
         private void label36_Click_1(object sender, EventArgs e) { }
         private void backgroundWorker2_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e) { }
         private void textBox1_TextChanged(object sender, EventArgs e) { }
+
     }
 }

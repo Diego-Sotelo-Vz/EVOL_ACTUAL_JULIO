@@ -23,12 +23,15 @@
             this.hora_fecha = new System.Windows.Forms.Timer(this.components);
             this.fileSystemWatcher1 = new System.IO.FileSystemWatcher();
             this.MenuDesplegable = new System.Windows.Forms.Panel();
+            this.btnGestionUsuarios = new System.Windows.Forms.Button();
             this.lblCajero = new System.Windows.Forms.Label();
             this.lblAdministrador = new System.Windows.Forms.Label();
             this.btnVoucher_Cuentas = new System.Windows.Forms.Button();
             this.btnSESION = new System.Windows.Forms.Button();
             this.pictureBox11 = new System.Windows.Forms.PictureBox();
             this.Panelotros = new System.Windows.Forms.Panel();
+            this.btnSesiones = new System.Windows.Forms.Button();
+            this.btnEstadisticas = new System.Windows.Forms.Button();
             this.btnVoucher = new System.Windows.Forms.Button();
             this.btnCuentadia = new System.Windows.Forms.Button();
             this.btnConfiguracion = new System.Windows.Forms.Button();
@@ -131,7 +134,6 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
-            this.btnGestionUsuarios = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.fileSystemWatcher1)).BeginInit();
             this.MenuDesplegable.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
@@ -176,6 +178,7 @@
             // MenuDesplegable
             // 
             this.MenuDesplegable.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.MenuDesplegable.Controls.Add(this.btnGestionUsuarios);
             this.MenuDesplegable.Controls.Add(this.lblCajero);
             this.MenuDesplegable.Controls.Add(this.lblAdministrador);
             this.MenuDesplegable.Controls.Add(this.btnVoucher_Cuentas);
@@ -186,6 +189,21 @@
             this.MenuDesplegable.Name = "MenuDesplegable";
             this.MenuDesplegable.Size = new System.Drawing.Size(1405, 70);
             this.MenuDesplegable.TabIndex = 2;
+            // 
+            // btnGestionUsuarios
+            // 
+            this.btnGestionUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.btnGestionUsuarios.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGestionUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnGestionUsuarios.ForeColor = System.Drawing.SystemColors.Menu;
+            this.btnGestionUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnGestionUsuarios.Location = new System.Drawing.Point(464, 27);
+            this.btnGestionUsuarios.Name = "btnGestionUsuarios";
+            this.btnGestionUsuarios.Size = new System.Drawing.Size(190, 37);
+            this.btnGestionUsuarios.TabIndex = 83;
+            this.btnGestionUsuarios.Text = "Gestión de Usuarios";
+            this.btnGestionUsuarios.UseVisualStyleBackColor = false;
+            this.btnGestionUsuarios.Click += new System.EventHandler(this.btnGestionUsuarios_Click);
             // 
             // lblCajero
             // 
@@ -241,7 +259,7 @@
             this.btnSESION.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnSESION.Location = new System.Drawing.Point(181, 25);
             this.btnSESION.Name = "btnSESION";
-            this.btnSESION.Size = new System.Drawing.Size(374, 40);
+            this.btnSESION.Size = new System.Drawing.Size(253, 40);
             this.btnSESION.TabIndex = 69;
             this.btnSESION.Text = "Cerrar sesión";
             this.btnSESION.UseVisualStyleBackColor = false;
@@ -264,16 +282,47 @@
             // Panelotros
             // 
             this.Panelotros.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.Panelotros.Controls.Add(this.btnGestionUsuarios);
+            this.Panelotros.Controls.Add(this.btnSesiones);
+            this.Panelotros.Controls.Add(this.btnEstadisticas);
             this.Panelotros.Controls.Add(this.btnVoucher);
             this.Panelotros.Controls.Add(this.btnCuentadia);
             this.Panelotros.Controls.Add(this.btnConfiguracion);
             this.Panelotros.Controls.Add(this.btnReporteDetallado);
             this.Panelotros.Location = new System.Drawing.Point(691, 70);
             this.Panelotros.Name = "Panelotros";
-            this.Panelotros.Size = new System.Drawing.Size(374, 216);
+            this.Panelotros.Size = new System.Drawing.Size(374, 268);
             this.Panelotros.TabIndex = 84;
             this.Panelotros.Visible = false;
+            // 
+            // btnSesiones
+            // 
+            this.btnSesiones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.btnSesiones.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSesiones.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSesiones.ForeColor = System.Drawing.Color.White;
+            this.btnSesiones.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnSesiones.Location = new System.Drawing.Point(0, 182);
+            this.btnSesiones.Name = "btnSesiones";
+            this.btnSesiones.Size = new System.Drawing.Size(377, 40);
+            this.btnSesiones.TabIndex = 90;
+            this.btnSesiones.Text = "📊 Reporte de Sesiones";
+            this.btnSesiones.UseVisualStyleBackColor = false;
+            this.btnSesiones.Click += new System.EventHandler(this.btnSesiones_Click);
+            // 
+            // btnEstadisticas
+            // 
+            this.btnEstadisticas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.btnEstadisticas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEstadisticas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEstadisticas.ForeColor = System.Drawing.Color.White;
+            this.btnEstadisticas.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnEstadisticas.Location = new System.Drawing.Point(0, 228);
+            this.btnEstadisticas.Name = "btnEstadisticas";
+            this.btnEstadisticas.Size = new System.Drawing.Size(374, 40);
+            this.btnEstadisticas.TabIndex = 89;
+            this.btnEstadisticas.Text = "📊 Estadísticas del Día";
+            this.btnEstadisticas.UseVisualStyleBackColor = false;
+            this.btnEstadisticas.Click += new System.EventHandler(this.btnEstadisticas_Click);
             // 
             // btnVoucher
             // 
@@ -334,7 +383,7 @@
             this.btnReporteDetallado.TabIndex = 87;
             this.btnReporteDetallado.Text = "Reporte Detallado";
             this.btnReporteDetallado.UseVisualStyleBackColor = false;
-            this.btnReporteDetallado.Click += new System.EventHandler(this.btnReporteDetallado_Click);
+            this.btnReporteDetallado.Click += new System.EventHandler(this.BtnReporteDetallado_Click);
             // 
             // groupBox1
             // 
@@ -1453,21 +1502,6 @@
             // 
             this.backgroundWorker2.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker2_DoWork);
             // 
-            // btnGestionUsuarios
-            // 
-            this.btnGestionUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.btnGestionUsuarios.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGestionUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btnGestionUsuarios.ForeColor = System.Drawing.SystemColors.Menu;
-            this.btnGestionUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnGestionUsuarios.Location = new System.Drawing.Point(0, 176);
-            this.btnGestionUsuarios.Name = "btnGestionUsuarios";
-            this.btnGestionUsuarios.Size = new System.Drawing.Size(374, 37);
-            this.btnGestionUsuarios.TabIndex = 83;
-            this.btnGestionUsuarios.Text = "Gestión de Usuarios";
-            this.btnGestionUsuarios.UseVisualStyleBackColor = false;
-            this.btnGestionUsuarios.Click += new System.EventHandler(this.btnGestionUsuarios_Click);
-            // 
             // Form_Sistema
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1641,6 +1675,8 @@
         public System.Windows.Forms.Label lblAdministrador;
         public System.Windows.Forms.Label lblCajero;
         public System.Windows.Forms.Button btnGestionUsuarios;
+        public System.Windows.Forms.Button btnSesiones;
+        public System.Windows.Forms.Button btnEstadisticas;
     }
 }
 

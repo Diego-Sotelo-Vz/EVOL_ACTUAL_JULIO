@@ -9,9 +9,10 @@ namespace Proyecto_EDD
         private readonly IGestionUsuarios _gestionUsuarios;
         private readonly Form_Sistema _formPrincipal;
 
+        // ¡ESTE CONSTRUCTOR ES EL QUE RECUPERA EL DISEÑO VISUAL!
         public FormGestionUsuarios(IGestionUsuarios gestionUsuarios, Form_Sistema formPrincipal)
         {
-            InitializeComponent();
+            InitializeComponent(); // <--- Esta es la línea mágica que faltaba
             _gestionUsuarios = gestionUsuarios;
             _formPrincipal = formPrincipal;
         }
@@ -33,55 +34,28 @@ namespace Proyecto_EDD
             }
         }
 
-        // Doble clic en el evento CellClick del DataGridView
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow fila = dgvUsuarios.Rows[e.RowIndex];
-                txtUsuario.Text = fila.Cells[0].Value.ToString();
-                txtContrasena.Text = fila.Cells[1].Value.ToString();
+                txtUsuario.Text = fila.Cells[0].Value?.ToString();
+                txtContrasena.Text = fila.Cells[1].Value?.ToString();
 
-                string rolStr = fila.Cells[2].Value.ToString();
+                string rolStr = fila.Cells[2].Value?.ToString();
                 cboRol.SelectedItem = rolStr == "Administrador" ? RolUsuario.Administrador : RolUsuario.Cajero;
 
-                txtUsuario.Enabled = false; // Bloquea la edición del ID/Nombre de usuario
+                txtUsuario.Enabled = false; // Bloquea la edición del usuario
             }
         }
 
-        // Doble clic en el botón btnLimpiar
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             txtUsuario.Text = "";
             txtContrasena.Text = "";
             cboRol.SelectedIndex = -1;
-            txtUsuario.Enabled = true; // Permite crear un usuario nuevo
+            txtUsuario.Enabled = true;
             txtUsuario.Focus();
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dgvUsuarios_CellClick_1(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void btnLimpiar_Click_1(object sender, EventArgs e)
-        {
-
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -102,7 +76,7 @@ namespace Proyecto_EDD
                             "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             CargarUsuarios();
-            btnLimpiar_Click(null, null); // Limpia los campos después de guardar
+            btnLimpiar_Click(null, null);
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
